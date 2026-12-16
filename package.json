@@ -1,0 +1,28 @@
+{
+  "name": "cf-webtransport-spike",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:wasm": "./scripts/build-wasm.sh",
+    "cert": "bun scripts/gen-cert.ts",
+    "dev": "cf dev -- --port 5492 --strictPort",
+    "dev:diag": "cf dev --mode diag -- --port 5491 --strictPort",
+    "typecheck": "tsc -p .",
+    "test:rust": "cargo test --release --manifest-path wasm/Cargo.toml",
+    "test:chrome": "bun scripts/chrome-test.ts --page http://localhost:5492/ --url https://127.0.0.1:4433/echo --loss https://127.0.0.1:4434/echo",
+    "probe:udp": "bun scripts/udp-probe.ts 127.0.0.1 9000",
+    "deploy": "cf deploy --secrets-file certs/deploy/secrets.env"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2",
+    "@cloudflare/workers-types": "^5.20261214.1",
+    "@types/node": "^26.6.12",
+    "@types/ws": "^8.18.2",
+    "cf": "^1.1.0",
+    "playwright": "^1.66.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "wrangler": "^4.174.0",
+    "ws": "^8.23.3"
+  }
+}

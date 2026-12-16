@@ -1,0 +1,25 @@
+[package]
+name = "wtquic"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+bytes = "1"
+quinn-proto = { version = "=0.11.19", default-features = false, features = ["rustls-ring", "log"] }
+rustls = { version = "0.23.49", default-features = false, features = ["ring", "std"] }
+rustls-pki-types = { version = "1", features = ["std"] }
+web-transport-proto = "=0.7.0"
+web-time = "1"
+wasm-bindgen = "=0.2.130"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+
+[dev-dependencies]
+rcgen = { version = "0.14.12", default-features = false, features = ["ring", "pem"] }

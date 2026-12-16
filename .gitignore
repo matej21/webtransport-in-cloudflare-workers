@@ -1,0 +1,12 @@
+node_modules/
+wasm/target/
+pkg/
+.wrangler/
+.cf/
+dist/
+certs/
+*.key
+*.pem
+test-results/
+.dev.vars
+.cloudflare/
